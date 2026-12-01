@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f2ed">
+    <title>Receipt Studio</title>
+    <script>
+      if (/^\/r\/[A-Za-z0-9_-]+\/?$/.test(window.location.pathname)) {
+        document.documentElement.classList.add("receipt-route");
+      }
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="route-loading" role="status" aria-live="polite">
+      <span class="payment-spinner" aria-hidden="true"></span>
+      <span>Chargement de la demande de paiement…</span>
+    </div>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Receipt Studio home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span id="brand-title">Receipt Studio</span>
+        </a>
+        <span class="topbar-note">A simple way to make a receipt</span>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">YOUR PAPERWORK, MADE EASY</p>
+          <h1 id="page-heading">Make a receipt.</h1>
+          <p class="intro-copy" id="page-description">Add the details below. Your receipt updates as you go.</p>
+        </div>
+        <button class="button button-primary print-button" id="print-button" type="button">
+          <span aria-hidden="true">↗</span> Print receipt
+        </button>
+      </section>
+
+      <div class="workspace">
+        <form class="editor" id="receipt-form">
+          <section class="form-section">
+            <div class="section-heading">
+              <span class="step">01</span>
+              <div>
+                <h2>Receipt details</h2>
+                <p>Fill in the details that appear on the payment request.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field field-wide">
+                <span>Recipient name</span>
+                <input id="business-name" type="text" placeholder="Business or recipient name" autocomplete="organization" required>
+              </label>
+              <label class="field">
+                <span>Airtel recipient number</span>
+                <input id="recipient-number" type="tel" inputmode="tel" placeholder="Mobile number" required>
+              </label>
+              <label class="field">
+                <span>Amount <small>USD</small></span>
+                <input id="receipt-amount" type="number" min="0.01" step="0.01" value="0" inputmode="decimal" required>
+              </label>
+              <label class="field field-wide">
+                <span>Request reference <small>generated automatically</small></span>
+                <input id="receipt-number" type="text" readonly>
+              </label>
+            </div>
+          </section>
+          <p class="form-footnote">Airtel is fixed as the operator. The request reference and date/time are generated automatically.</p>
+        </form>
+
+        <aside class="preview-column" aria-label="Receipt preview">
+          <div class="preview-heading">
+            <div><span class="live-dot"></span> LIVE PREVIEW</div>
+            <span>Updates automatically</span>
+          </div>
+          <section class="payment-status hidden" id="payment-status" aria-live="polite">
+            <span class="pending-mark" aria-hidden="true">…</span>
+            <h2 id="payment-status-title">Payment pending</h2>
+            <p><strong id="request-amount">$0.00</strong> <span id="payment-due-copy">due to Airtel</span></p>
+            <small id="payment-status-note">This is a payment receipt confirmation.</small>
+          </section>
+          <article class="receipt" id="receipt-preview">
+            <div class="receipt-top">
+              <div class="airtel-brand" aria-label="Airtel Money">
+                <span class="airtel-mark" aria-hidden="true">A</span>
+                <span class="airtel-wordmark"><strong>airtel</strong><small>MONEY</small></span>
+              </div>
+              <p class="receipt-label" id="receipt-label">PAYMENT REQUEST</p>
+              <h2 id="preview-business-name">Your Business</h2>
+            </div>
+            <div class="transaction-details" id="transaction-details">
+              <div><span id="detail-label-recipient-name">Recipient name</span><strong id="detail-recipient-name"></strong></div>
+              <div><span id="detail-label-recipient-number">Recipient number</span><strong id="detail-recipient-number"></strong></div>
+              <div><span id="detail-label-amount">Amount due</span><strong id="detail-amount"></strong></div>
+              <div><span id="detail-label-operator">Operator name</span><strong id="detail-operator">Airtel</strong></div>
+              <div><span id="detail-label-reference">Request reference</span><strong id="detail-reference"></strong></div>
+              <div><span id="detail-label-date-time">Request date &amp; time</span><strong id="detail-date-time"></strong></div>
+            </div>
+          </article>
+          <p class="preview-hint" id="preview-hint"><span aria-hidden="true">⌁</span> Ready to print or save as PDF</p>
+          <div class="shared-payment hidden" id="shared-payment">
+            <button class="button button-primary accept-button" id="accept-payment" type="button">Accept payment</button>
+          </div>
+        </aside>
+      </div>
+      <section class="payment-screen hidden" id="payment-initiating" role="status" aria-live="polite">
+        <span class="payment-spinner" aria-hidden="true"></span>
+        <h1 id="payment-initiating-title">Initiating payment</h1>
+        <p id="payment-initiating-copy">Connecting to Airtel Money DRC…</p>
+      </section>
+      <section class="share-section" aria-labelledby="share-title">
+        <div>
+          <h2 id="share-title">Share this payment request</h2>
+          <p>Generate a link customers can open to review the Airtel payment request. It starts with this site’s URL, so generate it from your Render deployment to share your hosted address.</p>
+        </div>
+        <button class="button button-primary" id="generate-link" type="button">Generate receipt link</button>
+        <div class="share-result hidden" id="share-result">
+          <label class="field">
+            <span>Shareable receipt link</span>
+            <input id="share-link" type="url" readonly>
+          </label>
+          <button class="button copy-button" id="copy-link" type="button">Copy link</button>
+          <p class="share-warning">Anyone with this link can view the receipt. Share it only with the intended recipient.</p>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="invalid-link hidden" id="invalid-link" role="alert">
+        <h1 id="invalid-link-title">This receipt link isn’t valid</h1>
+        <p id="invalid-link-message">Ask the sender for a new payment request link.</p>
+      </section>
+      <footer class="page-footer">Receipt Studio <span>·</span> Made for the everyday details</footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

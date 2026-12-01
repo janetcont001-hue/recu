@@ -1,0 +1,243 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap");
+
+:root {
+  color-scheme: light;
+  --ink: #23251f;
+  --muted: #777a70;
+  --line: #e7e5dd;
+  --paper: #fffefa;
+  --canvas: #f4f2ed;
+  --green: #355a48;
+  --green-dark: #294738;
+  --airtel-red: #e40000;
+  --airtel-ink: #292525;
+  font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app { max-width: 1240px; margin: 0 auto; padding: 0 42px; }
+.topbar { height: 74px; border-bottom: 1px solid #e6e3db; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -.2px; }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; background: var(--green); color: white; border-radius: 8px; font-family: "DM Serif Display", serif; font-size: 17px; }
+.topbar-note { color: var(--muted); font-size: 12px; }
+
+.intro { display: flex; align-items: flex-end; justify-content: space-between; padding: 43px 0 34px; }
+.eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; margin: 0 0 9px; }
+h1, h2, p { margin-top: 0; }
+h1 { font-family: "DM Serif Display", Georgia, serif; font-size: 38px; font-weight: 400; letter-spacing: -.8px; margin: 0; line-height: 1.1; }
+.intro-copy { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.button { border: 0; border-radius: 7px; height: 42px; padding: 0 16px; font-weight: 600; }
+.button-primary { background: var(--green); color: white; box-shadow: 0 2px 4px #213c3020; }
+.button-primary:hover { background: var(--green-dark); }
+.print-button span { font-size: 18px; margin-right: 5px; vertical-align: -1px; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 52px; align-items: start; }
+.editor { min-width: 0; }
+.form-section { border-top: 1px solid var(--line); padding: 25px 0 29px; }
+.section-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 20px; }
+.step { color: #8d958b; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding-top: 4px; }
+.section-heading h2 { font-size: 14px; margin: 0 0 4px; font-weight: 700; }
+.section-heading p { font-size: 11px; color: var(--muted); margin: 0; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 14px; }
+.field { display: flex; flex-direction: column; min-width: 0; gap: 7px; }
+.field > span { color: #55584f; font-size: 11px; font-weight: 600; }
+.field small { color: #999b92; font-size: 10px; font-weight: 400; margin-left: 3px; }
+.field input, .field select, .item-row input {
+  width: 100%; height: 39px; border: 1px solid #e4e2da; border-radius: 5px; background: #fffefa;
+  color: var(--ink); padding: 0 10px; outline: none; font-size: 12px;
+}
+.field input::placeholder { color: #b0b1aa; }
+.field input:focus, .field select:focus, .item-row input:focus { border-color: #779181; box-shadow: 0 0 0 3px #355a4812; }
+.field-wide { grid-column: 1 / -1; }
+.field .field-help { color: #898c82; font-size: 10px; font-weight: 400; line-height: 1.4; margin: -2px 0 0; }
+
+.items-section { padding-bottom: 20px; }
+.items-labels, .item-row { display: grid; grid-template-columns: minmax(0, 1fr) 58px 98px 28px; align-items: center; gap: 8px; }
+.items-labels { color: #898c82; text-transform: uppercase; font-size: 9px; letter-spacing: .7px; padding: 0 0 8px; }
+.items-labels span:nth-child(2), .items-labels span:nth-child(3) { text-align: right; }
+.item-row { margin-bottom: 9px; }
+.item-row input { height: 36px; padding: 0 8px; }
+.item-row .item-quantity, .item-row .item-price { text-align: right; }
+.remove-item { width: 26px; height: 28px; border: 0; background: transparent; color: #9a9c92; font-size: 18px; border-radius: 4px; }
+.remove-item:hover { background: #f3e8e4; color: #a64e39; }
+.add-item { border: 0; background: transparent; color: var(--green); font-size: 11px; font-weight: 700; padding: 4px 0; }
+.add-item span { font-size: 16px; vertical-align: -1px; margin-right: 4px; }
+.totals-inputs { margin-top: 20px; }
+.notes-field { margin-top: 15px; }
+.form-footnote { color: #8c8e85; font-size: 10px; margin: 0 0 36px 32px; }
+
+.preview-column { position: sticky; top: 20px; }
+.preview-heading { display: flex; align-items: center; justify-content: space-between; color: #85877e; font-size: 9px; letter-spacing: .8px; font-weight: 700; margin: 2px 2px 12px; }
+.preview-heading > span { font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.live-dot { display: inline-block; height: 6px; width: 6px; background: #73a27e; border-radius: 50%; margin: 0 6px 1px 0; box-shadow: 0 0 0 3px #73a27e20; }
+.receipt { background: var(--paper); border: 1px solid #e9e7df; border-top: 4px solid var(--airtel-red); box-shadow: 0 9px 28px #33321b0a; padding: 0 28px 22px; }
+.route-loading { display: none; }
+html.receipt-route .route-loading { display: flex; min-height: 100vh; align-items: center; justify-content: center; gap: 12px; color: var(--muted); }
+html.receipt-route body:not(.shared-view):not(.invalid-receipt) > .app { display: none; }
+html.receipt-route body.shared-view .route-loading,
+html.receipt-route body.invalid-receipt .route-loading { display: none; }
+.receipt-top { text-align: center; background: var(--airtel-red); color: white; margin: 0 -28px; padding: 22px 28px 21px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.airtel-brand { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 14px; }
+.airtel-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: white; color: var(--airtel-red); font-size: 16px; font-weight: 700; }
+.airtel-wordmark { display: flex; align-items: baseline; gap: 6px; color: white; }
+.airtel-wordmark strong { font-size: 18px; font-weight: 700; letter-spacing: -.8px; }
+.airtel-wordmark small { font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
+.receipt-label { color: #ffe3e3; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; margin: 0 0 7px; }
+.receipt-top h2 { color: white; font-family: "DM Sans", sans-serif; font-size: 20px; font-weight: 600; margin: 0 0 5px; overflow-wrap: anywhere; }
+.receipt-contact { color: #ffe6e6; font-size: 10px; margin: 2px 0; overflow-wrap: anywhere; }
+.receipt-meta { border-top: 1px dashed #e6cccc; border-bottom: 1px dashed #e6cccc; margin: 18px 0 17px; padding: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.receipt-meta div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.receipt-meta div:last-child { grid-column: 1 / -1; }
+.receipt-meta span, .receipt-payment > span { font-size: 8px; color: #92948b; font-weight: 700; letter-spacing: .7px; }
+.receipt-meta strong { font-size: 10px; font-weight: 600; overflow-wrap: anywhere; }
+.receipt-items-heading { display: flex; justify-content: space-between; color: #92948b; font-size: 8px; font-weight: 700; letter-spacing: .7px; padding-bottom: 8px; }
+.receipt-item { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 10px; border-bottom: 1px solid #f0e5e5; }
+.receipt-item-description { min-width: 0; overflow-wrap: anywhere; }
+.receipt-item-description small { display: block; color: #888a80; font-size: 9px; margin-top: 3px; }
+.receipt-item-amount { white-space: nowrap; }
+.receipt-totals { border-top: 1px dashed #deddd5; margin-top: 12px; padding-top: 10px; }
+.receipt-totals > div { display: flex; justify-content: space-between; gap: 10px; color: #77796f; font-size: 10px; padding: 4px 0; }
+.receipt-totals .grand-total { color: var(--airtel-ink); align-items: baseline; margin-top: 5px; padding-top: 11px; border-top: 1px solid #ecdada; font-size: 12px; }
+.grand-total strong { color: var(--airtel-red); font-size: 19px; font-weight: 700; letter-spacing: -.4px; }
+.receipt-payment { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e6cccc; margin-top: 15px; padding-top: 12px; }
+.receipt-payment strong { font-size: 10px; font-weight: 600; }
+.receipt-note { color: #77796f; font-size: 10px; line-height: 1.5; text-align: center; margin: 16px 0 0; overflow-wrap: anywhere; }
+.receipt-footer { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.receipt-footer p { color: var(--airtel-red); font-family: "DM Serif Display", Georgia, serif; font-size: 16px; margin: 0; white-space: nowrap; }
+.footer-rule { background: #e7e5dd; height: 1px; flex: 1; }
+.preview-hint { display: flex; align-items: center; justify-content: center; gap: 6px; color: #888a80; font-size: 10px; margin: 13px 0 0; }
+.preview-hint span { font-size: 16px; }
+.hidden { display: none !important; }
+.share-section { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; border-top: 1px solid var(--line); padding: 23px 0; margin-top: 18px; }
+.share-section h2 { font-size: 14px; margin: 0 0 5px; }
+.share-section > div:first-child p { color: var(--muted); font-size: 11px; margin: 0; }
+.share-section > .button { white-space: nowrap; }
+.share-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; grid-column: 1 / -1; border-radius: 7px; background: #eeece5; padding: 16px; }
+.share-result .field { grid-column: 1 / -1; }
+.share-result .field input { background: white; }
+.copy-button { height: 39px; border: 1px solid #d6d6cc; background: var(--paper); color: var(--ink); }
+.copy-button:hover { border-color: #9da99e; }
+.share-warning, .share-status { grid-column: 1 / -1; font-size: 10px; line-height: 1.5; margin: 0; }
+.share-warning { color: #77796f; }
+.share-status { color: var(--green); min-height: 14px; }
+.share-status.error { color: #a64e39; }
+.shared-payment { max-width: 390px; margin: 18px auto 0; text-align: center; }
+.accept-button { width: 100%; }
+.accept-button:disabled { background: #aaa8ad; box-shadow: none; cursor: not-allowed; }
+.shared-payment p { color: #85877e; font-size: 10px; line-height: 1.5; margin: 10px 0 0; }
+.payment-status { display: block; padding: 25px 22px; margin: 0 0 18px; border: 1px solid #eeece9; border-radius: 12px; background: white; text-align: center; }
+.pending-mark { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 13px; border-radius: 50%; background: #fff0ef; color: var(--airtel-red); font-size: 30px; font-weight: 600; line-height: 1; }
+.payment-status h2 { color: #455566; font-size: 19px; font-weight: 500; margin: 0 0 9px; }
+.payment-status p { color: #54515c; font-size: 14px; margin: 0 0 9px; }
+.payment-status p strong { color: var(--airtel-red); font-size: 17px; }
+.payment-status small { color: #89878d; font-size: 10px; }
+.payment-screen { display: none; max-width: 560px; min-height: 300px; margin: 54px auto; padding: 34px 26px; border: 1px solid #eeece9; border-radius: 12px; background: white; text-align: center; box-shadow: 0 8px 26px #3322220a; }
+.payment-screen h1 { color: #45414b; font-family: "DM Sans", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0; margin: 16px 0 9px; }
+.payment-screen p { max-width: 390px; color: #67636c; font-size: 13px; line-height: 1.55; margin: 0 0 18px; }
+.payment-screen small { color: #89878d; font-size: 11px; }
+.payment-spinner { width: 46px; height: 46px; border: 4px solid #ffe4e4; border-top-color: var(--airtel-red); border-radius: 50%; animation: payment-spin .8s linear infinite; }
+@keyframes payment-spin { to { transform: rotate(360deg); } }
+body.payment-flow .workspace, body.payment-flow .intro, body.payment-flow .share-section, body.payment-flow .page-footer { display: none !important; }
+body.payment-flow .payment-screen:not(.hidden) { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+body.payment-flow .topbar { background: var(--airtel-red); border: 0; justify-content: center; }
+body.payment-flow .brand { color: white; }
+body.payment-flow .brand-mark, body.payment-flow .topbar-note { display: none; }
+.transaction-details { margin: 0 0 20px; }
+.transaction-details > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e8e7e5; }
+.transaction-details > div:last-child { border-bottom: 0; }
+.transaction-details span { color: #85838a; font-size: 12px; }
+.transaction-details strong { color: #46434a; font-size: 12px; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.invalid-link { max-width: 560px; margin: 70px auto; padding: 30px; text-align: center; background: var(--paper); border: 1px solid var(--line); }
+.invalid-link h1 { font-size: 29px; }
+.invalid-link p { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.shared-view .app { max-width: none; padding: 0 0 32px; }
+.shared-view .topbar { height: 78px; justify-content: center; border: 0; background: var(--airtel-red); }
+.shared-view .brand { color: white; font-size: 18px; }
+.shared-view .brand-mark, .shared-view .topbar-note, .shared-view .intro { display: none; }
+.shared-view .workspace { display: block; padding: 20px 20px 0; }
+.shared-view .editor, .shared-view .share-section { display: none; }
+.shared-view .preview-column { position: static; max-width: 620px; margin: 0 auto; }
+.shared-view .preview-heading, .shared-view .preview-hint { display: none; }
+.shared-view .payment-status { max-width: 620px; }
+.shared-view .receipt { max-width: 620px; border: 0; border-radius: 12px; padding: 22px 34px 26px; box-shadow: none; }
+.shared-view .receipt-top, .shared-view .receipt-meta, .shared-view .receipt-payment, .shared-view .receipt-footer { display: none; }
+.shared-view .transaction-details { display: block; }
+.shared-view .shared-payment { max-width: 620px; margin: 18px auto 0; }
+.shared-view .accept-button { height: 54px; border-radius: 8px; background: var(--airtel-red); font-size: 16px; }
+.shared-view .accept-button:hover { background: #c90000; }
+.shared-view .shared-payment p { font-size: 11px; }
+.shared-view .page-footer { display: none; }
+.invalid-receipt .intro, .invalid-receipt .workspace, .invalid-receipt .share-section, .invalid-receipt .page-footer { display: none; }
+.invalid-receipt .invalid-link { display: block !important; }
+.page-footer { border-top: 1px solid var(--line); color: #92948b; font-size: 10px; padding: 17px 0 25px; }
+.page-footer span { margin: 0 5px; color: #b5b6ae; }
+
+@media (max-width: 900px) {
+  .app { padding: 0 26px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
+  .receipt { padding-left: 22px; padding-right: 22px; }
+}
+@media (max-width: 720px) {
+  .app { padding: 0 20px; }
+  .topbar { height: 62px; }
+  .topbar-note { display: none; }
+  .intro { padding: 34px 0 25px; align-items: flex-start; }
+  h1 { font-size: 32px; }
+  .intro-copy { max-width: 220px; line-height: 1.5; }
+  .print-button { height: 38px; padding: 0 11px; white-space: nowrap; font-size: 11px; margin-top: 17px; }
+  .workspace { display: flex; flex-direction: column; gap: 15px; }
+  .editor, .preview-column { width: 100%; }
+  .preview-column { position: static; }
+  .receipt { max-width: 440px; margin: 0 auto; padding: 0 28px 28px; }
+  .receipt-top { margin: 0 -28px; padding: 22px 28px 20px; }
+  .preview-heading, .preview-hint { max-width: 440px; margin-left: auto; margin-right: auto; }
+  .form-footnote { margin-bottom: 10px; }
+  .page-footer { margin-top: 30px; }
+  .share-section { grid-template-columns: 1fr; gap: 14px; }
+  .share-section > .button { justify-self: start; }
+  .shared-view .intro { padding-top: 30px; }
+  .shared-view .preview-column { width: 100%; }
+  .shared-view .workspace { padding: 16px 14px 0; }
+  .shared-view .receipt { padding: 17px 20px 22px; }
+  .shared-view .transaction-details > div { gap: 10px; padding: 14px 0; }
+  .shared-view .transaction-details span, .shared-view .transaction-details strong { font-size: 11px; }
+  .shared-view .payment-status { padding: 23px 16px; }
+  .shared-view .shared-payment { width: 100%; }
+  .payment-screen { margin: 32px 14px; min-height: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .payment-spinner { animation: none; }
+}
+@media (max-width: 420px) {
+  .app { padding: 0 15px; }
+  .intro { gap: 8px; }
+  .intro-copy { font-size: 12px; }
+  .print-button { padding: 0 9px; font-size: 10px; }
+  .field-grid { gap: 13px 9px; }
+  .items-labels, .item-row { grid-template-columns: minmax(0, 1fr) 44px 78px 24px; gap: 5px; }
+  .item-row input { padding: 0 5px; font-size: 11px; }
+  .receipt { padding: 0 21px 24px; }
+  .receipt-top { margin: 0 -21px; padding: 20px 21px 18px; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body { background: white; }
+  .topbar, .intro, .editor, .preview-heading, .preview-hint, .page-footer, .share-section, .shared-payment { display: none !important; }
+  .receipt-payment.hidden { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  .workspace { display: block; }
+  .preview-column { position: static; width: 100%; }
+  .receipt { max-width: 390px; margin: 0 auto; border: 0; border-top: 4px solid var(--airtel-red); box-shadow: none; }
+}
